@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Tip Bill Split</string>
+    <string name="app_tagline">Enter the bill, pick a tip, split it between people and see what each person pays.</string>
+    <string name="donation_url">https://ko-fi.com/leodavidai</string>
+    <string name="source_url">https://github.com/turhe123/tip-bill-split</string>
+    <string name="intro">Split a bill and its tip between friends.</string>
+</resources>

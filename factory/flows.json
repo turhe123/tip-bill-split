@@ -1,0 +1,42 @@
+{
+  "_comment": "BUILDER-OWNED. Steps the factory replays on the emulator. Each flow starts from a fresh launch. Step kinds: tap (visible text or content description), type (text into the focused field), back, wait_for (text must appear), shot (screenshot name, max 4 across all flows).",
+  "flows": [
+    {"name": "split-four", "steps": [
+      {"wait_for": "Enter a bill amount to see the split"},
+      {"tap": "Reset"},
+      {"tap": "Bill amount"},
+      {"type": "100"},
+      {"back": true},
+      {"tap": "20%"},
+      {"wait_for": "120.00"},
+      {"wait_for": "20.00"},
+      {"tap": "Add one person"},
+      {"tap": "Add one person"},
+      {"tap": "Add one person"},
+      {"wait_for": "30.00"},
+      {"wait_for": "Each pays"},
+      {"shot": "01-four-people"}
+    ]},
+    {"name": "uneven", "steps": [
+      {"tap": "Reset"},
+      {"tap": "Bill amount"},
+      {"type": "10"},
+      {"back": true},
+      {"tap": "15%"},
+      {"tap": "Add one person"},
+      {"tap": "Add one person"},
+      {"wait_for": "Last person pays"},
+      {"shot": "02-last-person"},
+      {"tap": "Reset"},
+      {"wait_for": "Enter a bill amount to see the split"},
+      {"wait_for": "People: 1"},
+      {"shot": "03-empty"}
+    ]},
+    {"name": "bad-tip", "steps": [
+      {"tap": "Custom tip %"},
+      {"type": "150"},
+      {"wait_for": "Tip must be between 0 and 100"},
+      {"shot": "04-tip-error"}
+    ]}
+  ]
+}
